@@ -1,8 +1,8 @@
-import { addDays, format, startOfWeek } from 'date-fns';
+import { addDays, format } from 'date-fns';
 import { Task, TaskTemplate, User } from '../types';
 
-const monday = startOfWeek(new Date(), { weekStartsOn: 1 });
-const d = (offset: number) => format(addDays(monday, offset), 'yyyy-MM-dd');
+const today = new Date();
+const d = (offset: number) => format(addDays(today, offset), 'yyyy-MM-dd');
 
 export const users: User[] = [
   { id: 'u-admin-1', fullName: 'Sam Family', email: 'family@example.com', role: 'admin', locale: 'en' },
@@ -28,6 +28,28 @@ export const templates: TaskTemplate[] = [
         isRoutine: true,
         important: true,
         notes: 'Check spare clothes in each backpack.'
+      },
+      {
+        title: 'Prepare breakfast',
+        description: 'Fruit, yogurt, toast for kids.',
+        doneMeans: 'Table set and breakfast served before 07:45.',
+        timeWindow: '07:00–07:45',
+        priority: 'high',
+        category: 'meals',
+        assignedTo: 'u-aupair-1',
+        isRoutine: true,
+        important: false
+      },
+      {
+        title: 'School drop-off',
+        description: 'Walk kids to school gate and confirm hand-off.',
+        doneMeans: 'Both children checked in at gate by 08:30.',
+        timeWindow: '08:00–08:30',
+        priority: 'high',
+        category: 'school',
+        assignedTo: 'u-aupair-1',
+        isRoutine: true,
+        important: true
       }
     ]
   },
@@ -51,12 +73,51 @@ export const templates: TaskTemplate[] = [
         notes: 'Bring extra hair ties.'
       }
     ]
+  },
+  {
+    id: 'tpl-weekend',
+    name: 'Weekend Routine',
+    description: 'Relaxed weekend schedule with activities.',
+    daysOfWeek: [6, 0],
+    routine: 'mixed',
+    tasks: [
+      {
+        title: 'Prepare weekend breakfast',
+        description: 'Pancakes or eggs — let kids choose.',
+        doneMeans: 'Breakfast served and kitchen tidied by 09:30.',
+        timeWindow: '08:30–09:30',
+        priority: 'medium',
+        category: 'meals',
+        assignedTo: 'u-aupair-1',
+        isRoutine: true,
+        important: false
+      }
+    ]
   }
 ];
 
 export const tasks: Task[] = [
+  // Today — routine tasks
   {
     id: 't1',
+    title: 'Morning prep and wake kids',
+    description: 'Wake children, dress them, and prep school bags.',
+    doneMeans: 'Kids dressed, teeth brushed, bags packed near door.',
+    date: d(0),
+    timeWindow: '06:45–07:30',
+    priority: 'high',
+    category: 'kids_routine',
+    assignedTo: 'u-aupair-1',
+    status: 'completed',
+    isRoutine: true,
+    important: true,
+    notes: 'Check spare clothes in each backpack.',
+    completionNote: 'All done, kids were ready on time.',
+    completedAt: `${d(0)}T07:28:00Z`,
+    clarificationThread: []
+  },
+  {
+    id: 't2',
     title: 'Prepare breakfast',
     description: 'Fruit, yogurt, toast for kids.',
     doneMeans: 'Table set and breakfast served before 07:45.',
@@ -65,15 +126,13 @@ export const tasks: Task[] = [
     priority: 'high',
     category: 'meals',
     assignedTo: 'u-aupair-1',
-    status: 'completed',
+    status: 'in_progress',
     isRoutine: true,
     important: false,
-    completionNote: 'Kids ate half toast, full yogurt.',
-    completedAt: `${d(0)}T07:43:00Z`,
     clarificationThread: []
   },
   {
-    id: 't2',
+    id: 't3',
     title: 'School drop-off',
     description: 'Walk kids to school gate and confirm hand-off.',
     doneMeans: 'Both children checked in at gate by 08:30.',
@@ -82,14 +141,15 @@ export const tasks: Task[] = [
     priority: 'high',
     category: 'school',
     assignedTo: 'u-aupair-1',
-    status: 'in_progress',
+    status: 'not_started',
     isRoutine: true,
     important: true,
     notes: 'One child has art supplies today.',
     clarificationThread: ['Can I leave stroller at school office?']
   },
+  // Today — extra task
   {
-    id: 't3',
+    id: 't4',
     title: 'Tidy play area',
     description: 'Reset living room and toy bins.',
     doneMeans: 'Toys in bins, books stacked, floor clear.',
@@ -99,12 +159,13 @@ export const tasks: Task[] = [
     category: 'cleaning',
     assignedTo: 'u-aupair-1',
     status: 'not_started',
-    isRoutine: true,
+    isRoutine: false,
     important: false,
     clarificationThread: []
   },
+  // Tomorrow
   {
-    id: 't4',
+    id: 't5',
     title: 'Fold laundry',
     description: 'Kids clothes from dryer, place in room baskets.',
     doneMeans: 'Two baskets folded and sorted by child.',
@@ -118,8 +179,9 @@ export const tasks: Task[] = [
     important: false,
     clarificationThread: []
   },
+  // Day +2
   {
-    id: 't5',
+    id: 't6',
     title: 'Pack swimming bag',
     description: 'Ready for lesson after pickup.',
     doneMeans: 'Swim bag by the front door with snack included.',
@@ -131,12 +193,13 @@ export const tasks: Task[] = [
     status: 'not_started',
     isRoutine: false,
     important: true,
-    notes: 'Swimming day special request.',
+    notes: 'Swimming day — bring extra hair ties.',
     templateId: 'tpl-swim-day',
     clarificationThread: []
   },
+  // Day +3
   {
-    id: 't6',
+    id: 't7',
     title: 'Dishwasher / kitchen cleanup',
     description: 'Load dishwasher and wipe counters.',
     doneMeans: 'Counters clear, dishwasher running, sink empty.',
@@ -150,8 +213,9 @@ export const tasks: Task[] = [
     important: false,
     clarificationThread: []
   },
+  // Day +4 — needs clarification
   {
-    id: 't7',
+    id: 't8',
     title: 'School event: costume prep',
     description: 'Set out costume and label water bottle.',
     doneMeans: 'Costume laid out and labeled bottle in bag.',
@@ -165,21 +229,5 @@ export const tasks: Task[] = [
     important: true,
     notes: 'Need to confirm if hat is needed.',
     clarificationThread: ['Do both kids need hats or only Leo?']
-  },
-  {
-    id: 't8',
-    title: 'Weekend park picnic prep',
-    description: 'Pack picnic blanket and simple snacks.',
-    doneMeans: 'Snacks packed, water filled, blanket by stroller.',
-    date: d(5),
-    timeWindow: '09:00–09:45',
-    priority: 'medium',
-    category: 'activities',
-    assignedTo: 'u-aupair-1',
-    status: 'skipped',
-    isRoutine: false,
-    important: false,
-    notes: 'Rain forecast; may be skipped.',
-    clarificationThread: []
   }
 ];
