@@ -139,6 +139,252 @@ input, textarea {
   padding: 8px;
 }
 
+/* ─── Auth / Login ─────────────────────────────────────────────────────── */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #f7f9fc;
+}
+
+.login-panel { margin: 0 auto; }
+.login-panel h2 { margin: 0 0 4px; }
+
+.error-msg { color: #c0392b; font-size: 0.88rem; margin: 0; }
+
+.demo-hint {
+  margin-top: 16px;
+  background: #f7f9fc;
+  border: 1px solid #e8edf3;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.82rem;
+  color: #61758b;
+}
+
+.demo-hint p { margin: 2px 0; }
+.demo-hint code { background: #e8edf3; padding: 1px 4px; border-radius: 4px; }
+
+/* ─── Topbar ────────────────────────────────────────────────────────────── */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.topbar-left h1 { margin: 0; font-size: 1.2rem; }
+.topbar-left p { margin: 4px 0 0; }
+
+.role-badge {
+  background: #e8edf3;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  color: #425466;
+}
+
+.btn-logout {
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #e8b4b4;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* ─── Today page ────────────────────────────────────────────────────────── */
+
+.today-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.today-header h2 { margin: 0; }
+
+/* ─── TaskCard ──────────────────────────────────────────────────────────── */
+
+.task-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title-link strong { word-break: break-word; }
+.star-important { color: #e8a020; flex-shrink: 0; }
+
+.task-badges { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+.priority-high { background: #fde2e2; color: #a94040; }
+.priority-medium { background: #fff8e1; color: #7d6010; }
+.priority-low { background: #f0f4f8; color: #526070; }
+
+/* ─── TaskDetailPage ────────────────────────────────────────────────────── */
+
+.task-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-back {
+  background: transparent;
+  color: #385f8a;
+  border: 1px solid #cbd5e1;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+}
+
+.status-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn-status {
+  background: #f0f4f8;
+  color: #253141;
+  border: 1px solid #cbd5e1;
+  font-weight: 500;
+}
+
+.btn-status.active {
+  background: #385f8a;
+  color: white;
+  border-color: #385f8a;
+}
+
+.badge-important {
+  background: #fff3cd;
+  color: #7d6010;
+  border: 1px solid #f4e0b7;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+}
+
+.thread-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.thread-msg {
+  background: #f7f9fc;
+  border: 1px solid #e8edf3;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.thread-input-row { display: flex; gap: 8px; align-items: center; }
+.thread-input-row input { flex: 1; }
+.thread-input-row button { flex-shrink: 0; }
+
+/* ─── WeekPage ──────────────────────────────────────────────────────────── */
+
+.week-day-group { padding-bottom: 12px; border-bottom: 1px solid #e8edf3; }
+.week-day-group:last-child { border-bottom: none; padding-bottom: 0; }
+
+.week-day-group h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.week-day-today { color: #385f8a; }
+
+.week-task-row {
+  display: grid;
+  grid-template-columns: 14px 90px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background: #f8fbff;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 4px;
+}
+
+.week-task-row:hover { background: #eef4fd; }
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ─── AdminTasksPage ────────────────────────────────────────────────────── */
+
+select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  font-size: 1rem;
+  color: #253141;
+}
+
+.checkbox-row { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+  cursor: pointer;
+}
+
+.admin-task-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background: #f8fbff;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-task-info { flex: 1; min-width: 120px; display: grid; gap: 2px; }
+
+.btn-secondary {
+  background: #f0f4f8;
+  color: #253141;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-danger { background: #c0392b; }
+
+/* ─── HistoryPage ───────────────────────────────────────────────────────── */
+
+.history-item { margin-bottom: 0; }
+
+/* ─── TemplatesPage ─────────────────────────────────────────────────────── */
+
+.template-apply-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.template-apply-row input[type="date"] { flex: 1; min-width: 140px; }
+
+.template-tasks summary { cursor: pointer; padding: 4px 0; }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────── */
+
 @media (min-width: 768px) {
   .app-shell {
     max-width: 880px;
